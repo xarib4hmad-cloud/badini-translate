@@ -8,12 +8,12 @@
 <title>وەرگێڕان | بادینی و زمانێن جیهانی</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--panel:#fff;--panel2:#f8f9fc;--text:#182230;--muted:#758195;--line:#e7ebf2;--brand:#4169e1;--brand2:#6b83ee;--soft:#edf1ff;--danger:#c43d50;--shadow:0 18px 55px rgba(26,39,70,.08);--radius:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(91,124,245,.10),transparent 34%),var(--bg);color:var(--text);font-family:Inter,"Noto Kufi Arabic",sans-serif;min-height:100vh;transition:background .2s,color .2s}
-body[dir=rtl],body[dir=rtl] button,body[dir=rtl] select,body[dir=rtl] textarea{font-family:"Noto Kufi Arabic",Inter,sans-serif}
-body.dark{--bg:#101522;--panel:#192131;--panel2:#202b3d;--text:#edf2fc;--muted:#9ba8bc;--line:#2c394e;--brand:#8299ff;--brand2:#9cafff;--soft:#273454;--shadow:0 18px 55px rgba(0,0,0,.24);--danger:#ff8291;background:radial-gradient(ellipse at 15% 0%,rgba(91,124,245,.12),transparent 34%),var(--bg)}
+:root{--bg:#f4f6fb;--panel:#fff;--panel2:#f8f9fc;--text:#182230;--muted:#758195;--line:#e7ebf2;--brand:#4169e1;--brand2:#6b83ee;--soft:#edf1ff;--danger:#c43d50;--warn-bg:#fffbeb;--warn-line:#fde68a;--warn-text:#92400e;--shadow:0 18px 55px rgba(26,39,70,.08);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(91,124,245,.10),transparent 34%),var(--bg);color:var(--text);font-family:"Plus Jakarta Sans","Noto Kufi Arabic",sans-serif;min-height:100vh;transition:background .2s,color .2s}
+body[dir=rtl],body[dir=rtl] button,body[dir=rtl] select,body[dir=rtl] textarea{font-family:"Noto Kufi Arabic","Plus Jakarta Sans",sans-serif}
+body.dark{--bg:#101522;--panel:#192131;--panel2:#202b3d;--text:#edf2fc;--muted:#9ba8bc;--line:#2c394e;--brand:#8299ff;--brand2:#9cafff;--soft:#273454;--shadow:0 18px 55px rgba(0,0,0,.24);--danger:#ff8291;--warn-bg:#2b2210;--warn-line:#785315;--warn-text:#fde68a;background:radial-gradient(ellipse at 15% 0%,rgba(91,124,245,.12),transparent 34%),var(--bg)}
 button,select,textarea{font:inherit}button{cursor:pointer}
 .wrap{max-width:1080px;margin:auto;padding:24px 22px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:8px 0 34px}
@@ -27,19 +27,24 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;ma
 .lang-box{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:0 13px;min-width:0}
 .lang-box label{font-size:11px;color:var(--muted);white-space:nowrap}
 .lang-box select{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:14px 0;font-size:13px;min-width:0}
+.lang-box select option{background:var(--panel);color:var(--text)}
 .swap{height:43px;width:43px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--brand);font-size:21px}
 .style-row{display:flex;align-items:center;gap:8px;margin:0 0 13px;flex-wrap:wrap}.style-label{font-size:11px;color:var(--muted);margin-inline-end:3px}
-.style-chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:7px 13px;border-radius:99px;font-size:11px}
+.style-chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:7px 13px;border-radius:11px;font-size:11px}
 .style-chip.active{background:var(--soft);border-color:#9eafff;color:var(--brand);font-weight:700}
 .editors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.editor{border:1px solid var(--line);border-radius:19px;background:var(--panel2);overflow:hidden;min-width:0}
+.editor{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:19px;background:var(--panel2);overflow:hidden;min-width:0}
 .editor-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 0;color:var(--muted);font-size:11px}
 .editor-head strong{color:var(--text);font-size:12px;font-weight:700}
+#counter{font-variant-numeric:tabular-nums}
 #counter.over{color:var(--danger);font-weight:700}
 textarea{display:block;width:100%;height:205px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);padding:14px 15px;font-size:15px;line-height:1.9}
 textarea::placeholder{color:var(--muted);opacity:.8}
-.editor-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 12px;color:var(--muted);font-size:10px;flex-wrap:wrap}
-.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.tool-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;padding:7px 9px;font-size:11px}.tool-btn:hover{color:var(--brand);border-color:var(--brand2)}.tool-btn:disabled{opacity:.5;cursor:wait}
+.sorani-alert{display:none;margin:0 12px 10px;padding:9px 12px;border-radius:12px;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-text);font-size:11px;line-height:1.7;align-items:center;justify-content:space-between;gap:10px}
+.sorani-alert.show{display:flex}
+.sorani-clean-btn{border:0;border-radius:8px;background:#d97706;color:#fff;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.editor-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 12px;color:var(--muted);font-size:10px;flex-wrap:wrap}
+.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.tool-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;padding:7px 10px;font-size:11px}.tool-btn:hover{color:var(--brand);border-color:var(--brand2)}.tool-btn:disabled{opacity:.5;cursor:not-allowed}
 .ai-tool{background:var(--soft);color:var(--brand);border-color:#9eafff55;font-weight:600}
 .image-preview{display:none;padding:0 13px 12px;align-items:center;gap:9px}.image-preview.show{display:flex}.image-preview img{width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.image-preview span{font-size:11px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.remove-image{border:0;background:transparent;color:var(--danger);font-size:18px}
 .action-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;flex-wrap:wrap}.upload-actions{display:flex;gap:8px}.round-upload{height:43px;width:43px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:18px}.round-upload:hover{border-color:var(--brand);color:var(--brand)}
@@ -50,7 +55,7 @@ textarea::placeholder{color:var(--muted);opacity:.8}
 .about{background:linear-gradient(120deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:30px}.about h3{margin:0 0 8px;font-size:15px}.about p{font-size:12px;line-height:2;color:var(--muted);margin:5px 0}.about strong{color:var(--text)}
 footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px}
 [hidden]{display:none!important}
-@media(max-width:700px){.wrap{padding:15px 12px 40px}header{margin-bottom:25px}.brand h1{font-size:16px}.brand small{font-size:9px}.header-actions{gap:5px}.ui-select{max-width:112px;padding:0 8px}.translator{padding:12px;border-radius:22px}.language-row{grid-template-columns:1fr 40px 1fr;gap:6px}.lang-box{padding:0 8px;gap:5px}.lang-box label{font-size:9px}.lang-box select{font-size:11px}.swap{width:38px;height:40px}.editors{grid-template-columns:1fr}.editor textarea{height:150px}.hero{margin-bottom:18px}.hero p{font-size:11px}.translate-btn{flex:1}.action-row{align-items:stretch}.upload-actions{flex:1}.round-upload{flex:1}.style-row{gap:6px}.style-chip{padding:7px 10px}}
+@media(max-width:700px){.wrap{padding:15px 12px 40px}header{margin-bottom:25px}.brand h1{font-size:16px}.brand small{font-size:9px}.header-actions{gap:5px}.ui-select{max-width:112px;padding:0 8px}.translator{padding:12px;border-radius:22px}.language-row{grid-template-columns:1fr;gap:8px}.swap{width:100%;height:38px}.editors{grid-template-columns:1fr}.editor textarea{height:150px}.hero{margin-bottom:18px}.hero p{font-size:11px}.translate-btn{flex:1}.action-row{align-items:stretch}.upload-actions{flex:1}.round-upload{flex:1}.style-row{gap:6px}.style-chip{padding:7px 10px}}
 </style>
 </head>
 <body dir="rtl">
@@ -59,18 +64,18 @@ footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px}
   <div class="brand"><div class="logo">文</div><div><h1 data-i18n="brand">وەرگێڕان</h1><small data-i18n="tagline">بادینی و زمانێن جیهانی</small></div></div>
   <div class="header-actions">
     <select id="uiLang" class="ui-select" aria-label="زمانێ ڕووکاری"><option value="ku">بادینی</option><option value="ar">العربية</option><option value="en">English</option></select>
-    <button id="themeBtn" class="icon-btn" aria-label="گوهۆڕینا دۆخی">🌙</button>
-    <a href="#about" class="icon-btn" style="display:grid;place-items:center;text-decoration:none" aria-label="دەربارە">ⓘ</a>
+    <button id="themeBtn" class="icon-btn" aria-label="گوهۆڕینا دۆخێ ڕووناهی و تاریکێ">🌙</button>
+    <a href="#about" class="icon-btn" style="display:grid;place-items:center;text-decoration:none" aria-label="دەربارەی سایتی">ⓘ</a>
   </div>
 </header>
 
-<section class="hero"><h2 data-i18n="heroTitle">پەیڤان ب ئاسانی وەربگێڕە</h2><p data-i18n="heroSub">ژ کوردیا بادینی بۆ زمانێن جیهانی و بەروڤاژی.</p></section>
+<section class="hero"><h2 data-i18n="heroTitle">پەیڤ و دەقان ب ئاسانی وەربگێڕە</h2><p data-i18n="heroSub">ژ کوردیا بادینی بۆ زمانێن جیهانی و بەروڤاژی، ب تەمامی ب بادینیا پاقژ.</p></section>
 
 <main class="translator">
   <div class="language-row">
-    <div class="lang-box"><label data-i18n="from">ژ زمانێ</label><select id="fromLang" aria-label="ژ زمانێ"></select></div>
-    <button id="swapBtn" class="swap" title="گوهۆڕین" aria-label="گوهۆڕینا زمانان">⇄</button>
-    <div class="lang-box"><label data-i18n="to">بۆ زمانێ</label><select id="toLang" aria-label="بۆ زمانێ"></select></div>
+    <div class="lang-box"><label for="fromLang" data-i18n="from">ژ زمانێ</label><select id="fromLang" aria-label="ژ زمانێ"></select></div>
+    <button id="swapBtn" class="swap" title="گوهۆڕینا زمانان" aria-label="گوهۆڕینا زمانان">⇄</button>
+    <div class="lang-box"><label for="toLang" data-i18n="to">بۆ زمانێ</label><select id="toLang" aria-label="بۆ زمانێ"></select></div>
   </div>
   <div class="style-row"><span class="style-label" data-i18n="style">شێواز:</span>
     <button class="style-chip active" data-style="normal" data-i18n="normal">ئاسایی</button>
@@ -82,19 +87,23 @@ footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px}
     <section class="editor">
       <div class="editor-head"><strong data-i18n="inputTitle">دەقێ تە</strong><span id="counter">0 / 3000</span></div>
       <textarea id="sourceText" maxlength="3000" placeholder="دەقێ خۆ ل ڤێرێ بنڤیسە..." data-placeholder="inputPlaceholder" dir="auto"></textarea>
-      <div class="image-preview" id="imagePreview"><img id="previewImg" alt="پێشبینینا وێنەی"><span id="imageName"></span><button id="removeImage" class="remove-image" aria-label="لابرن">✕</button></div>
+      <div class="sorani-alert" id="soraniAlert">
+        <span id="soraniAlertText"></span>
+        <button type="button" id="soraniCleanBtn" class="sorani-clean-btn" data-i18n="soraniCleanBtn">بکە بادینی</button>
+      </div>
+      <div class="image-preview" id="imagePreview"><img id="previewImg" alt="دیتنا وێنەی"><span id="imageName"></span><button id="removeImage" class="remove-image" aria-label="ژێبرنا وێنەی">✕</button></div>
       <div class="editor-foot"><div class="tools">
         <button id="clearBtn" class="tool-btn" data-i18n="clear">پاقژکرن</button>
-        <button id="fixBtn" class="tool-btn ai-tool" data-i18n="fixBadini">✍️ راستڤەکرنا بادینی</button>
-      </div><span data-i18n="maxWords">هەری زێدە 3000 پیت</span></div>
+        <button id="fixBtn" class="tool-btn ai-tool" data-i18n="fixBadini">✍️ ڕاستڤەکرنا بادینی</button>
+      </div><span data-i18n="maxWords">هەتا 3000 پیتان</span></div>
     </section>
     <section class="editor">
-      <div class="editor-head"><strong data-i18n="outputTitle">وەرگێڕان</strong><span id="outputLangLabel">بادینی</span></div>
+      <div class="editor-head"><strong data-i18n="outputTitle">وەرگێڕان</strong><span id="outputLangLabel">کوردیا بادینی (عەرەبی)</span></div>
       <textarea id="resultText" readonly placeholder="وەرگێڕان ل ڤێرێ دیار دبیت..." data-placeholder="outputPlaceholder" dir="auto"></textarea>
       <div class="editor-foot"><div class="tools">
         <button id="copyBtn" class="tool-btn" data-i18n="copy">📋 کۆپی</button>
-        <button id="speakBtn" class="tool-btn" data-i18n="speak">🔊 بخوینە</button>
-        <button id="explainBtn" class="tool-btn ai-tool" data-i18n="explainBtn">💡 شیکارکرن و نموونە</button>
+        <button id="speakBtn" class="tool-btn" data-i18n="speak" hidden>🔊 بخوینە</button>
+        <button id="explainBtn" class="tool-btn ai-tool" data-i18n="explainBtn">💡 شرۆڤەکرن و نموونە</button>
       </div><span id="resultCount"></span></div>
     </section>
   </div>
@@ -102,7 +111,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px}
   <div class="action-row">
     <div class="upload-actions">
       <button class="round-upload" id="cameraBtn" title="کامێرا" aria-label="کامێرا">📷</button>
-      <button class="round-upload" id="galleryBtn" title="گەلری" aria-label="گەلری">🖼️</button>
+      <button class="round-upload" id="galleryBtn" title="گالەری" aria-label="گالەری">🖼️</button>
       <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
       <input id="galleryInput" type="file" accept="image/*" hidden>
     </div>
@@ -111,22 +120,22 @@ footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px}
   <div id="status" class="status" role="status" aria-live="polite"></div>
 
   <div id="explainBox" class="explain-box">
-    <div class="explain-head"><span data-i18n="explainTitle">💡 شیکارکرن و نموونە ب AI</span><button id="closeExplain" class="explain-close" aria-label="گرتن">✕</button></div>
+    <div class="explain-head"><span data-i18n="explainTitle">💡 شرۆڤەکرن و نموونە ب زیرەکییا دەستکرد</span><button id="closeExplain" class="explain-close" aria-label="گرتن">✕</button></div>
     <div id="explainBody" class="explain-body" dir="auto"></div>
   </div>
 </main>
 
 <section class="section" id="historySection">
-  <div class="section-title"><h3 data-i18n="history">وەرگێڕانێن دووماهیێ</h3><button id="clearHistory" class="text-link" data-i18n="clearHistory">ژێبرنا هەمیان</button></div>
+  <div class="section-title"><h3 data-i18n="history">وەرگێڕانێن دووماهیێ</h3><button id="clearHistory" class="text-link" data-i18n="clearHistory">ژێبرنا هەمییان</button></div>
   <div id="historyList" class="history-list"></div>
 </section>
 
 <section class="about" id="about">
   <h3 data-i18n="aboutTitle">دەربارەی سایتی</h3>
   <p><strong data-i18n="aboutOwner">ئەڤ سایتە هاتییە دروستکرن ژ لایێ غریب احمد ڤە.</strong></p>
-  <p data-i18n="aboutText">ئەڤ سایتە ب مەبەستا پشتەڤانیکرنا زمانێ کوردیا بادینی و ئاسانکرنا وەرگێڕانێ د ناڤبەرا بادینی و زمانێن جیهانی دا، ب شێوەیەکێ بلەز و ئاسان، هاتییە دروستکرن.</p>
+  <p data-i18n="aboutText">ئەڤ سایتە ب مەبەستا پشتەڤانیکرنا زمانێ کوردی یێ بادینی و ئاسانکرنا وەرگێڕانێ د ناڤبەرا بادینی و زمانێن جیهانی دا، ب شێوەیەکێ بلەز و پاقژ هاتییە دروستکرن.</p>
 </section>
-<footer data-i18n="footer">دەق و وێنە ب تنێ پشتی داخوازییا وەرگێڕانێ بۆ ژیرێن دەستکرد (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) دهێنە ڤرێکرن.</footer>
+<footer data-i18n="footer">دەق و وێنە ب تنێ پشتی داخوازییا وەرگێڕانێ بۆ زیرەکییا دەستکرد (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) دهێنە هنارتن.</footer>
 </div>
 
 <script>
@@ -134,14 +143,12 @@ footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px}
 "use strict";
 const $ = id => document.getElementById(id);
 
-/* ───────── ڕێکخستن ───────── */
-const MAX_CHARS = 3000;       // سنوورێ دەقی (دڤێت دگەل maxlength یێ textarea یەک بیت)
-const CHUNK_CHARS = 480;      // دەق ب پارچەیێن ڤێ قەبارێ دهێتە ڤرێکرن، هەر پارچەیەک داخوازیەکا جودایە
-const CHUNK_PARALLEL = 3;     // چەند پارچە ب هەڤڕا
+const MAX_CHARS = 3000;
+const CHUNK_CHARS = 480;
+const CHUNK_PARALLEL = 3;
 const REQUEST_TIMEOUT = 27000;
-const DEBUG = true;           // true = ئەگەر کێشە هەبوو، ئەگەرێن پرۆڤایدەران دیار دکەت. پشتی چارەسەریێ بکە false
+const DEBUG = false;
 
-/* ───────── localStorage یێ ئیمن ───────── */
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch { return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch {} },
@@ -149,60 +156,145 @@ const store = {
 };
 
 const languages = [
- ["ku-Ar","کوردیا بادینی (عەرەبی)","Badini Kurdish (Arabic)","الكردية البادينية (عربي)"],
- ["ku-Latn","کوردیا بادینی (لاتینی)","Badini Kurdish (Latin)","الكردية البادينية (لاتيني)"],
- ["ar","عەرەبی","Arabic","العربية"],
- ["en","ئینگلیزی","English","الإنجليزية"],
- ["de","ئەلمانی","German","الألمانية"],
- ["tr","تورکی","Turkish","التركية"],
- ["fr","فەرەنسی","French","الفرنسية"],
- ["fa","فارسی","Persian","الفارسية"],
- ["es","ئیسپانی","Spanish","الإسبانية"],
- ["it","ئیتالی","Italian","الإيطالية"],
- ["nl","هۆلەندی","Dutch","الهولندية"],
- ["sv","سویدی","Swedish","السويدية"],
- ["ru","ڕووسی","Russian","الروسية"],
- ["zh","چینی","Chinese","الصينية"],
- ["ja","ژاپۆنی","Japanese","اليابانية"]
+  ["ku-Ar","کوردیا بادینی (عەرەبی)","Badini Kurdish (Arabic)","الكردية البادينية (عربي)"],
+  ["ku-Latn","کوردیا بادینی (لاتینی)","Badini Kurdish (Latin)","الكردية البادينية (لاتيني)"],
+  ["ar","عەرەبی","Arabic","العربية"],
+  ["en","ئینگلیزی","English","الإنجليزية"],
+  ["de","ئەلمانی","German","الألمانية"],
+  ["tr","تورکی","Turkish","التركية"],
+  ["fr","فەرەنسی","French","الفرنسية"],
+  ["fa","فارسی","Persian","الفارسية"],
+  ["es","ئیسپانی","Spanish","الإسبانية"],
+  ["it","ئیتالی","Italian","الإيطالية"],
+  ["nl","هۆلەندی","Dutch","الهولندية"],
+  ["sv","سویدی","Swedish","السويدية"],
+  ["ru","ڕووسی","Russian","الروسية"],
+  ["zh","چینی","Chinese","الصينية"],
+  ["ja","یابانی","Japanese","اليابانية"]
+];
+
+const SPEECH_LOCALES = {
+  ar:"ar-SA",en:"en-US",de:"de-DE",tr:"tr-TR",fr:"fr-FR",fa:"fa-IR",
+  es:"es-ES",it:"it-IT",nl:"nl-NL",sv:"sv-SE",ru:"ru-RU",zh:"zh-CN",ja:"ja-JP"
+};
+
+const SORANI_SUBSTRING_FIXES = {
+  "هەروتسا":"هەروەسا","هەر وەتسا":"هەروەسا","نموونەا":"نموونەیا","پێتڤی":"پێدڤی",
+  "پەیفا":"پەیڤا","ئەفە":"ئەڤە","بەله":"بەلێ","بێهۆنەکێ":"بێهنەکێ",
+  "ڤرێکرن":"فرێکرن","ژیرێن دەستکرد":"زیرەکییا دەستکرد","هەری زێدە":"هەتا"
+};
+
+const SORANI_WORD_FIXES = [
+  ["زۆر","گەلەک"],["چۆن","چاوا"],["چونکە","ژ بەر کو"],["لەبەرئەوەی","ژ بەر کو"],
+  ["لەگەڵم","دگەل من"],["لەگەڵت","دگەل تە"],["لەگەڵ","دگەل"],["نییە","نینە"],
+  ["ئەمە","ئەڤە"],["هەروەها","هەروەسا"],["تەنیا","ب تنێ"],["تەنها","ب تنێ"],
+  ["ئێرە","ڤێرێ"],["لێرە","ل ڤێرێ"],["پێویستم","پێدڤی"],["پێویستە","پێدڤییە"],
+  ["پێویست","پێدڤی"],["تکایە","بێ زەحمەت"],["بەڵام","لێ"],["بەڵێ","بەلێ"],
+  ["دەتوانم","دشێم"],["دەزانم","دزانم"],["دەکەم","دکەم"],["زوو","زوی"],
+  ["هوا","سەقا"],["ئێستا","نوکە"],["ئەمرۆ","ئەڤرۆ"],["ئەمڕۆ","ئەڤرۆ"],
+  ["دوێنێ","دوهی"],["سبەی","سباهی"],["هەموو","هەمی"],["چو","چ"],
+  ["شیکارکرن","شرۆڤەکرن"],["شیکردنەوە","شرۆڤەکرن"],["لابردن","ژێبرن"],
+  ["ئامادە","بەرهەڤ"],["گۆڕین","گوهۆڕین"],["ئەڵمانی","ئەلمانی"]
 ];
 
 const dict = {
- ku:{
- brand:"وەرگێڕان",tagline:"بادینی و زمانێن جیهانی",heroTitle:"پەیڤان ب ئاسانی وەربگێڕە",heroSub:"ژ کوردیا بادینی بۆ زمانێن جیهانی و بەروڤاژی.",
- from:"ژ زمانێ",to:"بۆ زمانێ",style:"شێواز:",normal:"ئاسایی",formal:"فەرمی",everyday:"ڕۆژانە",inputTitle:"دەقێ تە",outputTitle:"وەرگێڕان",inputPlaceholder:"دەقێ خۆ ل ڤێرێ بنڤیسە...",outputPlaceholder:"وەرگێڕان ل ڤێرێ دیار دبیت...",clear:"پاقژکرن",fixBadini:"✍️ راستڤەکرنا بادینی",fixing:"ڕێنڤیسا بادینی دهێتە راستڤەکرن...",fixed:"ڕێنڤیس ب AI هاتە راستڤەکرن ✓",maxWords:"هەری زێدە 3000 پیت",wordsUnit:"پەیڤ",copy:"📋 کۆپی",copied:"هاتە کۆپیکرن ✓",speak:"🔊 بخوینە",explainBtn:"💡 شیکارکرن و نموونە",explaining:"AI یێ شیکارکرن و نموونەیان ئامادە دکەت...",explainTitle:"💡 شیکارکرن و نموونە ب AI",translate:"وەرگێڕان ←",history:"وەرگێڕانێن دووماهیێ",clearHistory:"ژێبرنا هەمیان",aboutTitle:"دەربارەی سایتی",aboutOwner:"ئەڤ سایتە هاتییە دروستکرن ژ لایێ غریب احمد ڤە.",aboutText:"ئەڤ سایتە ب مەبەستا پشتەڤانیکرنا زمانێ کوردیا بادینی و ئاسانکرنا وەرگێڕانێ د ناڤبەرا بادینی و زمانێن جیهانی دا، ب شێوەیەکێ بلەز و ئاسان، هاتییە دروستکرن.",footer:"دەق و وێنە ب تنێ پشتی داخوازییا وەرگێڕانێ بۆ ژیرێن دەستکرد (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) دهێنە ڤرێکرن.",
- empty:"بێ زەحمەت دەقەکێ بنڤیسە یان وێنەیەکێ هەلبژێرە.",working:"دەمەکێ کورت چاڤەڕێ بکە...",noText:"چو نڤیسینەکا دیار د ناڤ وێنەی دا نەهاتە دیتن.",imageBad:"ئەڤ وێنەیە نەشێت بهێتە خواندن. بێ زەحمەت JPEG یان PNG بکاربینە.",imageType:"جۆرێ وێنەی نەگونجایە. JPEG، PNG یان WebP هەلبژێرە.",imageSize:"قەبارێ وێنەی گەلەک مەزنە. وێنەیەکێ بچووکتر هەلبژێرە.",tooLong:"دەق ژ 3000 پیتان زێدەترە! بێ زەحمەت کێمتر بکە دا بهێتە وەرگێڕان.",apiKey:"کێشە ل کلیلێ API دا هەیە. پێدڤییە خودانێ سایتی کلیلێ بپشکنیت.",quota:"سنوورێ بکارئینانێ پڕ بوویە. دەمەکێ دی جارەکا دی هەول بدە.",timeout:"وەختێ داخوازییێ تەمام بوو. جارەکا دی هەول بدە.",network:"کێشەیا ئینتەرنێتێ هەیە. پەیوەندییا خۆ بپشکنە.",server:"خەلەتییەکا سێرڤەری چێبوو. دەمەکێ دی هەول بدە.",rate:"گەلەک ب لەزی داخوازی هاتنە ڤرێکرن. کێمەکێ چاڤەڕێ بکە.",historyEmpty:"هێشتا چو وەرگێڕانەک نەهاتییە پاراستن.",imageMarker:"📷 [وەرگێڕانا وێنەی]"
- },
- en:{
- brand:"Translate",tagline:"Badini & world languages",heroTitle:"Translate words with ease",heroSub:"From Badini Kurdish to world languages and back.",
- from:"From",to:"To",style:"Style:",normal:"Natural",formal:"Formal",everyday:"Everyday",inputTitle:"Your text",outputTitle:"Translation",inputPlaceholder:"Type or paste your text here...",outputPlaceholder:"Your translation will appear here...",clear:"Clear",fixBadini:"✍️ Fix Badini",fixing:"Polishing Badini text...",fixed:"Badini spelling fixed ✓",maxWords:"Maximum 3000 characters",wordsUnit:"words",copy:"📋 Copy",copied:"Copied ✓",speak:"🔊 Listen",explainBtn:"💡 Explain & Examples",explaining:"Generating AI explanation & examples...",explainTitle:"💡 AI Explanation & Examples",translate:"Translate →",history:"Recent translations",clearHistory:"Clear all",aboutTitle:"About",aboutOwner:"This website was created by Gharib Ahmad.",aboutText:"This website was created to support Badini Kurdish and make translation between Badini and world languages fast and easy.",footer:"Text and images are sent to AI providers (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) only when you request a translation.",
- empty:"Please enter text or choose an image.",working:"Translating...",noText:"No readable text was found in this image.",imageBad:"This image could not be read. Please use a JPEG or PNG image.",imageType:"Unsupported image type. Choose JPEG, PNG, or WebP.",imageSize:"The image is too large. Please choose a smaller image.",tooLong:"Text exceeds 3000 characters! Please shorten it.",apiKey:"There is an API key problem. The site owner needs to check the key.",quota:"The usage quota has been reached. Please try again later.",timeout:"The request timed out. Please try again.",network:"Network error. Check your internet connection.",server:"A server error occurred. Please try again later.",rate:"Too many requests. Please wait a moment.",historyEmpty:"No translations saved yet.",imageMarker:"📷 [Image translation]"
- },
- ar:{
- brand:"الترجمة",tagline:"البادينية ولغات العالم",heroTitle:"ترجم الكلمات بسهولة",heroSub:"من الكردية البادينية إلى لغات العالم وبالعكس.",
- from:"من اللغة",to:"إلى اللغة",style:"الأسلوب:",normal:"طبيعي",formal:"رسمي",everyday:"يومي",inputTitle:"النص",outputTitle:"الترجمة",inputPlaceholder:"اكتب النص هنا...",outputPlaceholder:"ستظهر الترجمة هنا...",clear:"مسح",fixBadini:"✍️ تصحيح البادينية",fixing:"جارٍ تصحيح النص الباديني...",fixed:"تم تصحيح الإملاء بالذكاء الاصطناعي ✓",maxWords:"الحد الأقصى ٣٠٠٠ حرف",wordsUnit:"كلمة",copy:"📋 نسخ",copied:"تم النسخ ✓",speak:"🔊 استمع",explainBtn:"💡 شرح وأمثلة",explaining:"جارٍ إعداد الشرح والأمثلة...",explainTitle:"💡 شرح وأمثلة بالذكاء الاصطناعي",translate:"ترجم ←",history:"الترجمات الأخيرة",clearHistory:"مسح الكل",aboutTitle:"حول الموقع",aboutOwner:"تم إنشاء هذا الموقع من قبل غريب أحمد.",aboutText:"تم إنشاء هذا الموقع لدعم اللغة الكردية البادينية وتسهيل الترجمة بينها وبين لغات العالم بسرعة وسهولة.",footer:"لا يتم إرسال النصوص والصور إلى مزودي الذكاء الاصطناعي (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) إلا عند الطلب.",
- empty:"يرجى كتابة نص أو اختيار صورة.",working:"جارٍ الترجمة...",noText:"لم يتم العثور على نص واضح في الصورة.",imageBad:"تعذرت قراءة الصورة. يرجى استخدام JPEG أو PNG.",imageType:"نوع الصورة غير مدعوم. اختر JPEG أو PNG أو WebP.",imageSize:"حجم الصورة كبير جدًا. اختر صورة أصغر.",tooLong:"النص يتجاوز ٣٠٠٠ حرف! يرجى تقليله.",apiKey:"توجد مشكلة في مفتاح API. يجب على مالك الموقع التحقق منه.",quota:"تم بلوغ حد الاستخدام. حاول لاحقًا.",timeout:"انتهت مهلة الطلب. حاول مرة أخرى.",network:"مشكلة في الاتصال. تحقق من الإنترنت.",server:"حدث خطأ في الخادم. حاول لاحقًا.",rate:"طلبات كثيرة جدًا. يرجى الانتظار قليلًا.",historyEmpty:"لا توجد ترجمات محفوظة بعد.",imageMarker:"📷 [ترجمة صورة]"
- }
+  ku:{
+    brand:"وەرگێڕان",tagline:"بادینی و زمانێن جیهانی",autoDetect:"ناسینا ئۆتۆماتیک",
+    heroTitle:"پەیڤ و دەقان ب ئاسانی وەربگێڕە",heroSub:"ژ کوردیا بادینی بۆ زمانێن جیهانی و بەروڤاژی، ب تەمامی ب بادینیا پاقژ.",
+    from:"ژ زمانێ",to:"بۆ زمانێ",style:"شێواز:",normal:"ئاسایی",formal:"فەرمی",everyday:"ڕۆژانە",
+    inputTitle:"دەقێ تە",outputTitle:"وەرگێڕان",inputPlaceholder:"دەقێ خۆ ل ڤێرێ بنڤیسە...",outputPlaceholder:"وەرگێڕان ل ڤێرێ دیار دبیت...",
+    clear:"پاقژکرن",fixBadini:"✍️ ڕاستڤەکرنا بادینی",fixing:"ڕێنڤیسا بادینی دهێتە ڕاستڤەکرن...",fixed:"ڕێنڤیس ب بادینیا پاقژ هاتە ڕاستڤەکرن ✓",
+    maxWords:"هەتا 3000 پیتان",wordsUnit:"پەیڤ",copy:"📋 کۆپی",copied:"هاتە کۆپیکرن ✓",speak:"🔊 بخوینە",stopSpeak:"⏹️ بۆستە",
+    explainBtn:"💡 شرۆڤەکرن و نموونە",explaining:"شرۆڤەکرن و نموونە دهێنە بەرهەڤکرن...",explainTitle:"💡 شرۆڤەکرن و نموونە ب زیرەکییا دەستکرد",
+    translate:"وەرگێڕان ←",history:"وەرگێڕانێن دووماهیێ",clearHistory:"ژێبرنا هەمییان",loadBtn:"ڤەکرن",
+    aboutTitle:"دەربارەی سایتی",aboutOwner:"ئەڤ سایتە هاتییە دروستکرن ژ لایێ غریب احمد ڤە.",
+    aboutText:"ئەڤ سایتە ب مەبەستا پشتەڤانیکرنا زمانێ کوردی یێ بادینی و ئاسانکرنا وەرگێڕانێ د ناڤبەرا بادینی و زمانێن جیهانی دا، ب شێوەیەکێ بلەز و پاقژ هاتییە دروستکرن.",
+    footer:"دەق و وێنە ب تنێ پشتی داخوازییا وەرگێڕانێ بۆ زیرەکییا دەستکرد (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) دهێنە هنارتن.",
+    soraniFound:"پەیڤێن نەبادینی هاتنە دیتن:",soraniCleanBtn:"بکە بادینی",
+    empty:"بێ زەحمەت دەقەکێ بنڤیسە یان وێنەیەکێ هەلبژێرە.",working:"دەمەکێ کورت چاڤەڕێ بکە...",noText:"چ نڤیسینەکا دیار د ناڤ وێنەی دا نەهاتە دیتن.",
+    imageBad:"ئەڤ وێنەیە ناهێتە خواندن. بێ زەحمەت JPEG یان PNG بکاربینە.",imageType:"جورێ وێنەی نەگونجایە. JPEG، PNG یان WebP هەلبژێرە.",
+    imageSize:"وێنە گەلەک مەزنە. وێنەیەکێ بچووکتر هەلبژێرە.",tooLong:"دەق ژ 3000 پیتان پترە! بێ زەحمەت کێمتر بکە دا بهێتە وەرگێڕان.",
+    apiKey:"کێشە د کلیلێ API دا هەیە. پێدڤییە خودانێ سایتی بپشکنیت.",quota:"سنوورێ بکارئینانێ تژی بوویە. دەمەکێ دی جارەکا دی تاقی بکە.",
+    timeout:"دەمێ داخوازییێ ب دووماهی هات. جارەکا دی تاقی بکە.",network:"کێشەیا ئینتەرنێتێ هەیە. پەیوەندییا خۆ بپشکنە.",
+    server:"خەلەتییەکا سێرڤەری چێبوو. دەمەکێ دی تاقی بکە.",rate:"گەلەک ب لەزی داخوازی هاتنە هنارتن. کێمەکێ چاڤەڕێ بکە.",
+    historyEmpty:"هێشتا چ وەرگێڕان نەهاتینە پاراستن.",imageMarker:"📷 [وەرگێڕانا وێنەی]"
+  },
+  en:{
+    brand:"Translate",tagline:"Badini & world languages",autoDetect:"Auto-Detect",
+    heroTitle:"Translate words with ease",heroSub:"From pure Badini Kurdish to world languages and back.",
+    from:"From",to:"To",style:"Style:",normal:"Natural",formal:"Formal",everyday:"Everyday",
+    inputTitle:"Your text",outputTitle:"Translation",inputPlaceholder:"Type or paste your text here...",outputPlaceholder:"Your translation will appear here...",
+    clear:"Clear",fixBadini:"✍️ Fix Badini",fixing:"Polishing Badini text...",fixed:"Badini spelling fixed ✓",
+    maxWords:"Max 3000 chars",wordsUnit:"words",copy:"📋 Copy",copied:"Copied ✓",speak:"🔊 Listen",stopSpeak:"⏹️ Stop",
+    explainBtn:"💡 Explain & Examples",explaining:"Preparing explanation & examples...",explainTitle:"💡 AI Explanation & Examples",
+    translate:"Translate →",history:"Recent translations",clearHistory:"Clear all",loadBtn:"Load",
+    aboutTitle:"About",aboutOwner:"This website was created by Gharib Ahmad.",
+    aboutText:"This website was created to support pure Badini Kurdish and make translation between Badini and world languages fast and easy.",
+    footer:"Text and images are sent to AI providers (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) only when you request a translation.",
+    soraniFound:"Non-Badini words detected:",soraniCleanBtn:"Convert to Badini",
+    empty:"Please enter text or choose an image.",working:"Translating...",noText:"No readable text was found in this image.",
+    imageBad:"This image could not be read. Please use a JPEG or PNG image.",imageType:"Unsupported image type. Choose JPEG, PNG, or WebP.",
+    imageSize:"The image is too large. Please choose a smaller image.",tooLong:"Text exceeds 3000 characters! Please shorten it.",
+    apiKey:"There is an API key problem. The site owner needs to check the key.",quota:"The usage quota has been reached. Please try again later.",
+    timeout:"The request timed out. Please try again.",network:"Network error. Check your internet connection.",
+    server:"A server error occurred. Please try again later.",rate:"Too many requests. Please wait a moment.",
+    historyEmpty:"No translations saved yet.",imageMarker:"📷 [Image translation]"
+  },
+  ar:{
+    brand:"الترجمة",tagline:"البادينية ولغات العالم",autoDetect:"كشف تلقائي",
+    heroTitle:"ترجم الكلمات بسهولة",heroSub:"من الكردية البادينية الأصيلة إلى لغات العالم وبالعكس.",
+    from:"من اللغة",to:"إلى اللغة",style:"الأسلوب:",normal:"طبيعي",formal:"رسمي",everyday:"يومي",
+    inputTitle:"النص",outputTitle:"الترجمة",inputPlaceholder:"اكتب النص هنا...",outputPlaceholder:"ستظهر الترجمة هنا...",
+    clear:"مسح",fixBadini:"✍️ تصحيح البادينية",fixing:"جارٍ تصحيح النص الباديني...",fixed:"تم تصحيح الإملاء بالبادينية ✓",
+    maxWords:"الحد الأقصى 3000 حرف",wordsUnit:"كلمة",copy:"📋 نسخ",copied:"تم النسخ ✓",speak:"🔊 استمع",stopSpeak:"⏹️ إيقاف",
+    explainBtn:"💡 شرح وأمثلة",explaining:"جارٍ إعداد الشرح والأمثلة...",explainTitle:"💡 شرح وأمثلة بالذكاء الاصطناعي",
+    translate:"ترجم ←",history:"الترجمات الأخيرة",clearHistory:"مسح الكل",loadBtn:"فتح",
+    aboutTitle:"حول الموقع",aboutOwner:"تم إنشاء هذا الموقع من قبل غريب أحمد.",
+    aboutText:"تم إنشاء هذا الموقع لدعم اللغة الكردية البادينية وتسهيل الترجمة بينها وبين لغات العالم بسرعة وسهولة.",
+    footer:"لا يتم إرسال النصوص والصور إلى مزودي الذكاء الاصطناعي (Gemini, Groq, NVIDIA, Cloudflare, OpenRouter) إلا عند الطلب.",
+    soraniFound:"تم العثور على كلمات غير بادينية:",soraniCleanBtn:"تحويل إلى البادينية",
+    empty:"يرجى كتابة نص أو اختيار صورة.",working:"جارٍ الترجمة...",noText:"لم يتم العثور على نص واضح في الصورة.",
+    imageBad:"تعذرت قراءة الصورة. يرجى استخدام JPEG أو PNG.",imageType:"نوع الصورة غير مدعوم. اختر JPEG أو PNG أو WebP.",
+    imageSize:"حجم الصورة كبير جدًا. اختر صورة أصغر.",tooLong:"النص يتجاوز 3000 حرف! يرجى تقليله.",
+    apiKey:"توجد مشكلة في مفتاح API. يجب على مالك الموقع التحقق منه.",quota:"تم بلوغ حد الاستخدام. حاول لاحقًا.",
+    timeout:"انتهت مهلة الطلب. حاول مرة أخرى.",network:"مشكلة في الاتصال. تحقق من الإنترنت.",
+    server:"حدث خطأ في الخادم. حاول لاحقًا.",rate:"طلبات كثيرة جدًا. يرجى الانتظار قليلًا.",
+    historyEmpty:"لا توجد ترجمات محفوظة بعد.",imageMarker:"📷 [ترجمة صورة]"
+  }
 };
 
 let selectedStyle = "normal", imageData = null, busy = false, lastRequest = 0;
+let statusState = { key: "", suffix: "", error: false };
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const countWords = s => { const t = (s || "").trim(); return t ? t.split(/\s+/).length : 0; };
 const curDict = () => dict[$("uiLang").value] || dict.ku;
-const languageName = (code, ui = "ku") => {
+const languageName = (code, uiLang = "ku") => {
+  if (code === "auto") return (dict[uiLang] || dict.ku).autoDetect;
   const l = languages.find(x => x[0] === code);
-  return l ? l[ui === "en" ? 2 : ui === "ar" ? 3 : 1] : code;
+  return l ? l[uiLang === "en" ? 2 : uiLang === "ar" ? 3 : 1] : code;
 };
 
-function populate(){
-  $("fromLang").innerHTML = '<option value="auto">Auto-Detect / ناسینا خۆکار</option>' + languages.map(l => `<option value="${l[0]}">${l[1]}</option>`).join("");
-  $("toLang").innerHTML = languages.map(l => `<option value="${l[0]}">${l[1]}</option>`).join("");
-  $("fromLang").value = "auto"; $("toLang").value = "ku-Ar";
+function populate(keepValues = false){
+  const prevFrom = keepValues ? $("fromLang").value : "auto";
+  const prevTo = keepValues ? $("toLang").value : "ku-Ar";
+  const uiLang = $("uiLang").value;
+  const idx = uiLang === "en" ? 2 : uiLang === "ar" ? 3 : 1;
+  $("fromLang").innerHTML = `<option value="auto">${curDict().autoDetect}</option>` + languages.map(l => `<option value="${l[0]}">${l[idx]}</option>`).join("");
+  $("toLang").innerHTML = languages.map(l => `<option value="${l[0]}">${l[idx]}</option>`).join("");
+  $("fromLang").value = prevFrom || "auto";
+  $("toLang").value = prevTo || "ku-Ar";
 }
 
-function setStatus(msg, error = false){
-  $("status").textContent = msg || "";
-  $("status").classList.toggle("error", !!error);
+function renderStatus(){
+  const d = curDict();
+  $("status").textContent = statusState.key ? (d[statusState.key] || "") + (statusState.suffix || "") : "";
+  $("status").classList.toggle("error", !!statusState.error);
+}
+
+function setStatusKey(key = "", error = false, suffix = ""){
+  statusState = { key, error, suffix };
+  renderStatus();
 }
 
 function setCounter(){
@@ -211,28 +303,75 @@ function setCounter(){
   $("counter").classList.toggle("over", n > MAX_CHARS);
 }
 
+function detectSoraniWords(text){
+  const f = $("fromLang").value;
+  if ((f !== "ku-Ar" && f !== "auto") || !text.trim()) return [];
+  const found = [], seen = new Set();
+  for (const [wrong] of Object.entries(SORANI_SUBSTRING_FIXES)){
+    if (text.includes(wrong) && !seen.has(wrong)){ seen.add(wrong); found.push(wrong); }
+  }
+  for (const [wrong] of SORANI_WORD_FIXES){
+    const re = new RegExp(`(^|[\\s،.؛؟!«»"()\\-])${wrong}(?=$|[\\s،.؛؟!«»"()\\-])`, "g");
+    if (re.test(text) && !seen.has(wrong)){ seen.add(wrong); found.push(wrong); }
+  }
+  return found;
+}
+
+function checkSoraniAlert(){
+  const matches = detectSoraniWords($("sourceText").value);
+  if (matches.length){
+    $("soraniAlertText").textContent = curDict().soraniFound + " " + matches.join(" · ");
+    $("soraniAlert").classList.add("show");
+  } else {
+    $("soraniAlert").classList.remove("show");
+  }
+}
+
+function convertSoraniLocal(text){
+  let out = (text || "").replace(/ك/g, "ک").replace(/ي/g, "ی");
+  for (const [wrong, right] of Object.entries(SORANI_SUBSTRING_FIXES)){
+    out = out.split(wrong).join(right);
+  }
+  for (const [wrong, right] of SORANI_WORD_FIXES){
+    const re = new RegExp(`(^|[\\s،.؛؟!«»"()\\-])${wrong}(?=$|[\\s،.؛؟!«»"()\\-])`, "g");
+    out = out.replace(re, `$1${right}`);
+  }
+  return out;
+}
+
+function stopSpeech(){
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  $("speakBtn").textContent = curDict().speak;
+  $("speakBtn").dataset.speaking = "0";
+}
+
+function updateDirection(){
+  const f = $("fromLang").value, t = $("toLang").value, lang = $("uiLang").value;
+  const isRtl = c => c === "ku-Ar" || c === "ar" || c === "fa";
+  $("sourceText").dir = f === "auto" ? "auto" : (isRtl(f) ? "rtl" : "ltr");
+  $("resultText").dir = $("resultText").value.trim() ? (isRtl(t) ? "rtl" : "ltr") : (lang === "en" ? "ltr" : "rtl");
+  $("outputLangLabel").textContent = languageName(t, lang);
+  const canSpeak = !!SPEECH_LOCALES[t] && !!$("resultText").value.trim();
+  $("speakBtn").hidden = !canSpeak;
+}
+
 function ui(){
   const lang = $("uiLang").value, d = dict[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
   document.body.dir = lang === "en" ? "ltr" : "rtl";
+  populate(true);
   document.querySelectorAll("[data-i18n]").forEach(el => { const key = el.dataset.i18n; if (d[key] !== undefined) el.textContent = d[key]; });
   document.querySelectorAll("[data-placeholder]").forEach(el => el.placeholder = d[el.dataset.placeholder]);
   $("outputLangLabel").textContent = languageName($("toLang").value, lang);
+  $("translateBtn").textContent = busy ? "…" : d.translate;
   setCounter();
+  checkSoraniAlert();
+  renderStatus();
   renderHistory();
+  updateDirection();
 }
 
-function updateDirection(){
-  const f = $("fromLang").value, t = $("toLang").value;
-  const isRtl = c => c === "ku-Ar" || c === "ar" || c === "fa";
-  $("sourceText").dir = f === "auto" ? "auto" : (isRtl(f) ? "rtl" : "ltr");
-  $("resultText").dir = isRtl(t) ? "rtl" : "ltr";
-  $("outputLangLabel").textContent = languageName(t, $("uiLang").value);
-  $("speakBtn").hidden = t === "ku-Ar" || t === "ku-Latn";
-}
-
-/* ───────── مێژوو ───────── */
 function getHistory(){ try { return JSON.parse(store.get("badini_translate_history") || "[]").slice(0, 10); } catch { return []; } }
 function saveHistory(item){
   try {
@@ -242,7 +381,7 @@ function saveHistory(item){
   } catch {}
 }
 function renderHistory(){
-  const h = getHistory(), d = curDict();
+  const h = getHistory(), d = curDict(), lang = $("uiLang").value;
   $("historyList").innerHTML = "";
   if (!h.length){
     const p = document.createElement("p"); p.textContent = d.historyEmpty; p.style.cssText = "font-size:11px;color:var(--muted)";
@@ -251,23 +390,32 @@ function renderHistory(){
   h.forEach(it => {
     const row = document.createElement("div"); row.className = "history-item";
     const body = document.createElement("div");
-    const title = document.createElement("strong"); title.textContent = it.from + " → " + it.to;
-    const p = document.createElement("p"); p.textContent = it.input + "  ⟶  " + it.output;
+    const fromLabel = it.fromCode ? languageName(it.fromCode, lang) : (it.from || "");
+    const toLabel = it.toCode ? languageName(it.toCode, lang) : (it.to || "");
+    const title = document.createElement("strong"); title.textContent = fromLabel + " → " + toLabel;
+    const inputPreview = it.input || (it.hasImage ? d.imageMarker : "");
+    const p = document.createElement("p"); p.textContent = inputPreview + "  ⟶  " + it.output;
     body.append(title, p);
     const b = document.createElement("button");
-    b.textContent = $("uiLang").value === "en" ? "Load" : $("uiLang").value === "ar" ? "فتح" : "ڤەکرن";
-    b.onclick = () => { $("sourceText").value = it.input; $("resultText").value = it.output; setCounter(); };
+    b.textContent = d.loadBtn;
+    b.onclick = () => {
+      if (it.fromCode) $("fromLang").value = it.fromCode;
+      if (it.toCode) $("toLang").value = it.toCode;
+      $("sourceText").value = it.input || "";
+      $("resultText").value = it.output || "";
+      $("resultCount").textContent = countWords(it.output) + " " + d.wordsUnit;
+      clearImage(); setCounter(); checkSoraniAlert(); updateDirection();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     row.append(body, b); $("historyList").append(row);
   });
 }
 
-/* ───────── وێنە ───────── */
 function showImage(file){
   if (!file) return;
-  const d = curDict();
   const mime = (file.type || "").toLowerCase();
-  if (mime === "image/svg+xml" || mime === "image/gif"){ setStatus(d.imageType, true); return; }
-  if (file.size > 12 * 1024 * 1024){ setStatus(d.imageSize, true); return; }
+  if (!mime.startsWith("image/") || mime === "image/svg+xml" || mime === "image/gif"){ setStatusKey("imageType", true); return; }
+  if (file.size > 12 * 1024 * 1024){ setStatusKey("imageSize", true); return; }
   const reader = new FileReader();
   reader.onload = () => {
     const img = new Image();
@@ -280,44 +428,39 @@ function showImage(file){
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
         let q = .82, blob;
         do { blob = canvas.toDataURL("image/jpeg", q); q -= .1; } while (blob.length > 1.4 * 1024 * 1024 && q >= .42);
-        if (blob.length > 1.4 * 1024 * 1024){ setStatus(d.imageSize, true); return; }
+        if (blob.length > 1.4 * 1024 * 1024){ setStatusKey("imageSize", true); return; }
         imageData = { mimeType: "image/jpeg", data: blob.split(",")[1], name: file.name || "image.jpg" };
         $("previewImg").src = blob; $("imageName").textContent = file.name || "image.jpg";
-        $("imagePreview").classList.add("show"); setStatus("");
-      } catch { setStatus(d.imageBad, true); }
+        $("imagePreview").classList.add("show"); setStatusKey("");
+      } catch { setStatusKey("imageBad", true); }
     };
-    img.onerror = () => setStatus(d.imageBad, true);
+    img.onerror = () => setStatusKey("imageBad", true);
     img.src = reader.result;
   };
-  reader.onerror = () => setStatus(d.imageBad, true);
+  reader.onerror = () => setStatusKey("imageBad", true);
   reader.readAsDataURL(file);
 }
 function clearImage(){ imageData = null; $("imagePreview").classList.remove("show"); $("cameraInput").value = ""; $("galleryInput").value = ""; }
 
 function setBusy(state){ busy = state; $("translateBtn").disabled = state; $("fixBtn").disabled = state; $("explainBtn").disabled = state; }
 
-/* ───────── ئاریشەیان نیشان بدە ───────── */
-function handleError(e, d){
-  let msg = d.server;
+function handleError(e){
+  let key = "server";
   const st = e.status;
-  if (e.name === "AbortError") msg = d.timeout;
-  else if (e.message === "api_key" || st === 401 || st === 403) msg = d.apiKey;
-  else if (e.message === "quota") msg = d.quota;
-  else if (e.message === "rate" || st === 429) msg = d.rate;
-  else if (e.message === "timeout" || st === 502 || st === 503 || st === 504) msg = d.timeout;
-  else if (e.message === "bad_image") msg = d.imageType;
-  else if (e.message === "too_large") msg = d.imageSize;
-  else if (e.message === "too_many_words") msg = d.tooLong;
-  else if (e.message === "bad_input") msg = d.empty;
-  else if (e instanceof TypeError) msg = d.network;
-  if (DEBUG && Array.isArray(e.details) && e.details.length){
-    msg += "  [" + e.details.map(x => x.provider + ": " + x.error).join(" · ") + "]";
-  }
+  if (e.name === "AbortError") key = "timeout";
+  else if (e.message === "api_key" || st === 401 || st === 403) key = "apiKey";
+  else if (e.message === "quota") key = "quota";
+  else if (e.message === "rate" || st === 429) key = "rate";
+  else if (e.message === "timeout" || st === 502 || st === 503 || st === 504) key = "timeout";
+  else if (e.message === "bad_image") key = "imageType";
+  else if (e.message === "too_large") key = "imageSize";
+  else if (e.message === "too_many_words") key = "tooLong";
+  else if (e.message === "bad_input") key = "empty";
+  else if (e instanceof TypeError) key = "network";
   if (DEBUG) console.error("translate error:", e);
-  setStatus(msg, true);
+  setStatusKey(key, true);
 }
 
-/* ───────── داخوازیا سێرڤەری ───────── */
 async function callAI(payload){
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
   try {
@@ -328,7 +471,6 @@ async function callAI(payload){
     let data = null;
     try { data = await res.json(); } catch {}
     if (!res.ok || !data){
-      // Netlify دەمێ timeout دبیت HTML یان تێکستا ساده دزڤرینیت (502/504)، نە JSON
       const e = new Error((data && data.error) || ((res.status === 502 || res.status === 504) ? "timeout" : "server"));
       e.status = res.status; e.details = data && data.details;
       throw e;
@@ -337,7 +479,6 @@ async function callAI(payload){
   } finally { clearTimeout(timer); }
 }
 
-// ئەگەر کێشەیەکا کورتخایەن بوو (سێرڤەر/rate/timeout)، جارەکێ دی ب خۆکار هەول بدە
 async function callAIRetry(payload, tries = 2){
   for (let i = 0; ; i++){
     try { return await callAI(payload); }
@@ -350,7 +491,6 @@ async function callAIRetry(payload, tries = 2){
   }
 }
 
-/* ───────── پارچەکرنا دەقێ درێژ ───────── */
 function splitText(text, maxLen = CHUNK_CHARS){
   const segs = [];
   const paras = text.split(/\n{2,}/);
@@ -361,7 +501,6 @@ function splitText(text, maxLen = CHUNK_CHARS){
       let cur = "";
       const flush = sep => { if (cur){ segs.push({ t: cur, sep }); cur = ""; } };
       sentences.forEach(s => {
-        // ڕستەیەکا گەلەک درێژ ژی دهێتە بڕین
         while (s.length > maxLen){
           let cut = s.lastIndexOf(" ", maxLen); if (cut < maxLen * .4) cut = maxLen;
           if (cur) flush(" ");
@@ -391,16 +530,14 @@ async function mapLimit(items, limit, fn){
   return results;
 }
 
-// دەق دابەش دکەت و هەر پارچەیەک ب داخوازیەکا جودا دنێریت. ب ڤی ڕەنگی timeout ێ Netlify نابیت.
-async function runChunked(base, text){
-  const d = curDict();
+async function runChunked(base, text, statusKey = "working"){
   const segs = splitText(text);
   if (segs.length === 1) return callAIRetry({ ...base, text });
   let done = 0;
-  setStatus(`${d.working} 0/${segs.length}`);
+  setStatusKey(statusKey, false, ` 0/${segs.length}`);
   const results = await mapLimit(segs, CHUNK_PARALLEL, async seg => {
     const data = await callAIRetry({ ...base, text: seg.t });
-    done++; setStatus(`${d.working} ${done}/${segs.length}`);
+    done++; setStatusKey(statusKey, false, ` ${done}/${segs.length}`);
     return data;
   });
   const translation = results.map((r, i) => (r.translation || "") + segs[i].sep).join("").trim();
@@ -408,93 +545,103 @@ async function runChunked(base, text){
   return { translation, noText: false, provider: providers.join("+"), reviewed: results.every(r => r.reviewed) };
 }
 
-/* ───────── کارێن سەرەکی ───────── */
-function checkInput(text, d){
-  if (text.length > MAX_CHARS){ setStatus(d.tooLong, true); return false; }
+function checkInput(text){
+  if (text.length > MAX_CHARS){ setStatusKey("tooLong", true); return false; }
   return true;
 }
 
 async function translate(){
   if (busy) return;
   const text = $("sourceText").value.trim(), d = curDict();
-  if (!text && !imageData){ setStatus(d.empty, true); return; }
-  if (!checkInput(text, d)) return;
-  if (Date.now() - lastRequest < 1100){ setStatus(d.rate, true); return; }
+  if (!text && !imageData){ setStatusKey("empty", true); return; }
+  if (!checkInput(text)) return;
+  if (Date.now() - lastRequest < 1100){ setStatusKey("rate", true); return; }
   lastRequest = Date.now();
-  setBusy(true); $("translateBtn").textContent = "…"; setStatus(d.working);
-  $("resultText").value = ""; $("explainBox").classList.remove("show");
+  stopSpeech();
+  setBusy(true); $("translateBtn").textContent = "…"; setStatusKey("working");
+  $("resultText").value = ""; $("resultCount").textContent = ""; $("explainBox").classList.remove("show");
+  updateDirection();
   try {
-    const base = { mode: "translate", from: $("fromLang").value, to: $("toLang").value, style: selectedStyle };
+    const base = { mode: "translate", from: $("fromLang").value, to: $("toLang").value, style: selectedStyle, ui: $("uiLang").value };
     const data = imageData
       ? await callAIRetry({ ...base, text, image: { mimeType: imageData.mimeType, data: imageData.data } })
-      : await runChunked(base, text);
-    if (data.noText && !text){ setStatus(d.noText, true); return; }
+      : await runChunked(base, text, "working");
+    if (data.noText && !text){ setStatusKey("noText", true); return; }
     const result = data.translation || "";
-    if (!result){ setStatus(d.noText, true); return; }
+    if (!result){ setStatusKey("noText", true); return; }
     $("resultText").value = result;
     $("resultCount").textContent = countWords(result) + " " + d.wordsUnit;
+    updateDirection();
     saveHistory({
-      from: languageName($("fromLang").value, $("uiLang").value),
-      to: languageName($("toLang").value, $("uiLang").value),
-      input: (text || "") + (imageData ? " " + d.imageMarker : ""),
-      output: result
+      fromCode: $("fromLang").value,
+      toCode: $("toLang").value,
+      style: selectedStyle,
+      input: text,
+      output: result,
+      hasImage: !!imageData
     });
-    setStatus(data.provider ? "✨ AI: " + data.provider + (data.reviewed ? " ✓" : "") : "");
-  } catch (e){ handleError(e, d); }
+    setStatusKey("");
+  } catch (e){ handleError(e); }
   finally { setBusy(false); $("translateBtn").textContent = curDict().translate; }
 }
 
 async function fixBadini(){
   if (busy) return;
-  const text = $("sourceText").value.trim(), d = curDict();
-  if (!text){ setStatus(d.empty, true); return; }
-  if (!checkInput(text, d)) return;
-  lastRequest = Date.now(); setBusy(true); setStatus(d.fixing);
+  const text = $("sourceText").value.trim();
+  if (!text){ setStatusKey("empty", true); return; }
+  if (!checkInput(text)) return;
+  if (Date.now() - lastRequest < 1100){ setStatusKey("rate", true); return; }
+  lastRequest = Date.now(); setBusy(true); setStatusKey("fixing");
   try {
     const from = $("fromLang").value;
     const fixFrom = (from === "ku-Ar" || from === "ku-Latn") ? from : "auto";
-    const data = await runChunked({ mode: "fix", from: fixFrom, ui: $("uiLang").value }, text);
+    const data = await runChunked({ mode: "fix", from: fixFrom, to: fixFrom, ui: $("uiLang").value }, text, "fixing");
     if (data.translation){
-      $("sourceText").value = data.translation; setCounter();
-      setStatus(d.fixed + (data.provider ? " (" + data.provider + ")" : ""));
+      $("sourceText").value = data.translation; setCounter(); checkSoraniAlert();
+      setStatusKey("fixed");
     }
-  } catch (e){ handleError(e, d); }
+  } catch (e){ handleError(e); }
   finally { setBusy(false); }
 }
 
 async function explainResult(){
   if (busy) return;
-  const text = $("sourceText").value.trim(), out = $("resultText").value.trim(), d = curDict();
-  if (!text && !out){ setStatus(d.empty, true); return; }
-  lastRequest = Date.now(); setBusy(true); setStatus(d.explaining);
+  const text = $("sourceText").value.trim(), out = $("resultText").value.trim();
+  if (!text && !out){ setStatusKey("empty", true); return; }
+  if (Date.now() - lastRequest < 1100){ setStatusKey("rate", true); return; }
+  lastRequest = Date.now(); setBusy(true); setStatusKey("explaining");
   try {
-    // بۆ شیکارکرنێ پارچەکا کورت بەسە
     const data = await callAIRetry({
       mode: "explain", text: text.slice(0, 800), translation: out.slice(0, 800),
       from: $("fromLang").value, to: $("toLang").value, ui: $("uiLang").value
     });
     if (data.translation){
       $("explainBody").textContent = data.translation; $("explainBox").classList.add("show");
-      setStatus(data.provider ? "✨ AI: " + data.provider : "");
+      setStatusKey("");
     }
-  } catch (e){ handleError(e, d); }
+  } catch (e){ handleError(e); }
   finally { setBusy(false); }
 }
 
-/* ───────── دەستپێک و ڕویدان ───────── */
 const savedUi = store.get("badini_translate_ui");
 if (savedUi && dict[savedUi]) $("uiLang").value = savedUi;
-populate(); ui(); updateDirection(); setCounter();
+populate(false); ui();
 
-$("sourceText").addEventListener("input", setCounter);
-$("fromLang").addEventListener("change", updateDirection);
-$("toLang").addEventListener("change", updateDirection);
+$("sourceText").addEventListener("input", () => { setCounter(); checkSoraniAlert(); });
+$("fromLang").addEventListener("change", () => { updateDirection(); checkSoraniAlert(); });
+$("toLang").addEventListener("change", () => { stopSpeech(); updateDirection(); });
 $("uiLang").addEventListener("change", () => {
   store.set("badini_translate_ui", $("uiLang").value);
-  ui(); updateDirection(); $("translateBtn").textContent = curDict().translate;
+  ui();
 });
 
+$("soraniCleanBtn").onclick = () => {
+  $("sourceText").value = convertSoraniLocal($("sourceText").value);
+  setCounter(); checkSoraniAlert(); setStatusKey("fixed");
+};
+
 $("swapBtn").onclick = () => {
+  stopSpeech();
   const hasResult = !!$("resultText").value.trim();
   if ($("fromLang").value === "auto"){
     const t = $("toLang").value;
@@ -502,12 +649,14 @@ $("swapBtn").onclick = () => {
   } else {
     const a = $("fromLang").value; $("fromLang").value = $("toLang").value; $("toLang").value = a;
   }
-  // دەق تنێ دهێتە گوهۆڕین ئەگەر وەرگێڕان هەبیت، دا کو دەقێ تە نەچیت
   if (hasResult){
     const a = $("sourceText").value;
     $("sourceText").value = $("resultText").value; $("resultText").value = a;
+    $("resultCount").textContent = $("resultText").value.trim() ? countWords($("resultText").value) + " " + curDict().wordsUnit : "";
   }
-  setCounter(); updateDirection();
+  if (imageData) clearImage();
+  $("explainBox").classList.remove("show");
+  setCounter(); checkSoraniAlert(); updateDirection(); setStatusKey("");
 };
 
 document.querySelectorAll(".style-chip").forEach(chip => chip.addEventListener("click", () => {
@@ -519,8 +668,9 @@ $("translateBtn").onclick = translate; $("fixBtn").onclick = fixBadini; $("expla
 $("closeExplain").onclick = () => $("explainBox").classList.remove("show");
 $("sourceText").addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") translate(); });
 $("clearBtn").onclick = () => {
+  stopSpeech();
   $("sourceText").value = ""; $("resultText").value = ""; $("resultCount").textContent = "";
-  $("explainBox").classList.remove("show"); setCounter(); clearImage(); setStatus("");
+  $("explainBox").classList.remove("show"); setCounter(); checkSoraniAlert(); clearImage(); updateDirection(); setStatusKey("");
 };
 $("removeImage").onclick = clearImage;
 $("cameraBtn").onclick = () => $("cameraInput").click();
@@ -533,23 +683,45 @@ $("copyBtn").onclick = async () => {
   try { await navigator.clipboard.writeText(t); }
   catch {
     try { $("resultText").select(); document.execCommand("copy"); getSelection().removeAllRanges(); }
-    catch { setStatus(curDict().network, true); return; }
+    catch { setStatusKey("network", true); return; }
   }
   $("copyBtn").textContent = curDict().copied;
   setTimeout(() => $("copyBtn").textContent = curDict().copy, 1500);
 };
+
 $("speakBtn").onclick = () => {
-  const t = $("resultText").value; if (!t || !window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(t); u.lang = $("toLang").value.split("-")[0]; speechSynthesis.speak(u);
+  const t = $("resultText").value.trim();
+  const locale = SPEECH_LOCALES[$("toLang").value];
+  if (!t || !locale || !window.speechSynthesis) return;
+  if ($("speakBtn").dataset.speaking === "1"){
+    stopSpeech();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = locale;
+  u.onend = () => stopSpeech();
+  u.onerror = () => stopSpeech();
+  $("speakBtn").dataset.speaking = "1";
+  $("speakBtn").textContent = curDict().stopSpeak;
+  window.speechSynthesis.speak(u);
 };
+
 $("clearHistory").onclick = () => { store.remove("badini_translate_history"); renderHistory(); };
-$("themeBtn").onclick = () => {
-  document.body.classList.toggle("dark");
-  const dark = document.body.classList.contains("dark");
-  store.set("badini_translate_theme", dark ? "dark" : "light");
+
+function applyTheme(dark){
+  document.body.classList.toggle("dark", dark);
   $("themeBtn").textContent = dark ? "☀️" : "🌙";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", dark ? "#101522" : "#f5f7fb");
+}
+
+$("themeBtn").onclick = () => {
+  const dark = !document.body.classList.contains("dark");
+  store.set("badini_translate_theme", dark ? "dark" : "light");
+  applyTheme(dark);
 };
-if (store.get("badini_translate_theme") === "dark"){ document.body.classList.add("dark"); $("themeBtn").textContent = "☀️"; }
+if (store.get("badini_translate_theme") === "dark"){ applyTheme(true); }
 })();
 </script>
 </body>
