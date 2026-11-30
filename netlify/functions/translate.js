@@ -27,7 +27,7 @@ const BADINI_STYLE_RULES = `
 CRITICAL BADINI KURDISH (BEHDINI) RULES:
 1. Write ONLY in pure, natural Badini Kurdish (Duhok/Zakho/Amedi/Akre dialect). NEVER mix in Sorani words or Sorani grammar.
 2. Vocabulary (Badini vs Sorani):
-   - گەلەک (NOT زۆر), چاوا (NOT چۆن), ئەڤە / ئەڤ (NOT ئەمە), دگەل (NOT لەگەڵ), نینە (NOT نییە), بەلێ (NOT بەڵێ/بەڵام), لێ / بەلێ (for "but"), هەروەسا (NOT هەروەها), ب تنێ (NOT تەنیا/تەنها), ڤێرێ (NOT ئێرە), وێرێ (NOT ئەوێ), ژ بەر کو (NOT چونکە/لەبەرئەوەی), پێدڤی (NOT پێویست/پێتڤی), سەقا (NOT کەشوهەوا/هوا), زوی (NOT زوو), دشێم (NOT دەتوانم), دزانم (NOT دەزانم), دکەم (NOT دەکەم), بێ زەحمەت / هیڤی یە (NOT تکایە), ئەلمانی (NOT ئەڵمانی), بێهنەکێ ڤەدەم (NOT پشوو/بێهۆنەکێ).
+   - گەلەک (NOT زۆر), چاوا (NOT چۆن), ئەڤە / ئەڤ (NOT ئەمە), دگەل (NOT لەگەڵ), نینە (NOT نییە), بەلێ (for "yes", NOT بەڵێ), لێ (for "but", NOT بەڵام), هەروەسا (NOT هەروەها), ب تنێ (NOT تەنیا/تەنها), ڤێرێ (NOT ئێرە/لێرە), وێرێ (NOT ئەوێ/لەوێ), ژ بەر کو (NOT چونکە/لەبەرئەوەی), پێدڤی (NOT پێویست/پێتڤی), سەقا (NOT کەشوهەوا/هوا), زوی (NOT زوو), دشێم (NOT دەتوانم), دزانم (NOT دەزانم), دکەم (NOT دەکەم), بێ زەحمەت / هیڤی دکەم (NOT تکایە), ئەلمانی (NOT ئەڵمانی), بێهنەکێ ڤەدەم (NOT پشوو/بێهۆنەکێ), شرۆڤەکرن (NOT شیکارکردن/شیکردنەوە), ژێبرن (NOT لابردن), بەرهەڤکرن (NOT ئامادەکردن), گوهۆڕین (NOT گۆڕین), نوکە (NOT ئێستا), ئەڤرۆ (NOT ئەمڕۆ), دوهی (NOT دوێنێ), سباهی (NOT سبەی), هەمی (NOT هەموو), چ (NOT چو), هنارتن / فرێکرن (NOT ڤرێکرن), زیرەکییا دەستکرد (NOT ژیری دەستکرد).
 3. Grammar:
    - Future tense uses "دێ": ئەز دێ چم (I will go), ئەو دێ هێت (he/she will come).
    - Present continuous uses "یێ / یا / یێن" + "دـ": ئەز یێ دچم (I am going), ئەو یا دخوینیت (she is reading).
@@ -137,43 +137,116 @@ const BADINI_SUBSTRING_FIXES = {
   "پەیفا": "پەیڤا",
   "ئەفە": "ئەڤە",
   "بەله": "بەلێ",
-  "گەلەك": "گەلەک",
-  "ئێكێ": "ئێکێ",
   "بێهۆنەکێ ڤەگرتم": "بێهنەکێ ڤەدەم",
   "بێهۆنەکێ": "بێهنەکێ",
+  "ڤرێکرن": "فرێکرن",
+  "ڤرێدکەت": "فرێدکەت",
+  "ڤرێبکە": "فرێبکە",
+  "ژیرێن دەستکرد": "زیرەکییا دەستکرد",
+  "ژیریی دەستکرد": "زیرەکییا دەستکرد",
+  "ژیری دەستکرد": "زیرەکییا دەستکرد",
+  "هەری زێدە": "هەتا",
 };
 
 const BADINI_WORD_FIXES = [
   ["زۆر", "گەلەک"],
+  ["زۆربەی", "پترییا"],
+  ["زۆرتر", "پتر"],
   ["چۆن", "چاوا"],
+  ["چۆنە", "چاوایە"],
+  ["چۆنن", "چاوانن"],
+  ["چونکە", "ژ بەر کو"],
+  ["لەبەرئەوەی", "ژ بەر کو"],
+  ["لەبەر", "ژ بەر"],
+  ["لەگەڵم", "دگەل من"],
+  ["لەگەڵت", "دگەل تە"],
+  ["لەگەڵی", "دگەل وی"],
+  ["لەگەڵمان", "دگەل مە"],
+  ["لەگەڵتان", "دگەل هەوە"],
+  ["لەگەڵیان", "دگەل وان"],
   ["لەگەڵ", "دگەل"],
   ["نییە", "نینە"],
   ["ئەمە", "ئەڤە"],
+  ["ئەمانە", "ئەڤە"],
+  ["ئەوەی", "ئەوا"],
   ["هەروەها", "هەروەسا"],
   ["تەنیا", "ب تنێ"],
   ["تەنها", "ب تنێ"],
   ["ئێرە", "ڤێرێ"],
-  ["چونکە", "ژ بەر کو"],
-  ["لەبەرئەوەی", "ژ بەر کو"],
+  ["لێرە", "ل ڤێرێ"],
+  ["لەوێ", "ل وێرێ"],
+  ["پێویستم", "پێدڤی"],
+  ["پێویستت", "پێدڤی"],
+  ["پێویستمان", "پێدڤی"],
+  ["پێویستە", "پێدڤییە"],
   ["پێویست", "پێدڤی"],
-  ["تکایە", "هیڤی یە"],
-  ["بەڵام", "بەلێ"],
+  ["تکایە", "بێ زەحمەت"],
+  ["بەڵام", "لێ"],
   ["بەڵێ", "بەلێ"],
   ["دەتوانم", "دشێم"],
+  ["دەتوانیت", "دشێی"],
+  ["دەتوانێت", "دشێت"],
+  ["دەتوانین", "دشێین"],
+  ["دەتوانن", "دشێن"],
   ["دەزانم", "دزانم"],
+  ["دەزانیت", "دزانی"],
+  ["دەزانێت", "دزانیت"],
   ["دەکەم", "دکەم"],
+  ["دەکات", "دکەت"],
+  ["دەکەین", "دکەین"],
+  ["دەکەن", "دکەن"],
+  ["دەڵێم", "دبێژم"],
+  ["دەڵێت", "دبێژیت"],
   ["زوو", "زوی"],
   ["هوا", "سەقا"],
+  ["کەشوهەوا", "سەقا"],
+  ["پشوو", "بێهنڤەدان"],
+  ["پڕ", "تژی"],
+  ["قەبارە", "مەزناهی"],
+  ["قەبارێ", "مەزناهییا"],
+  ["جۆر", "جور"],
+  ["جۆرێ", "جورێ"],
+  ["لەوانەیە", "دبیت"],
+  ["بەڕاستی", "ب ڕاستی"],
+  ["ئێستا", "نوکە"],
+  ["ئەمرۆ", "ئەڤرۆ"],
+  ["ئەمڕۆ", "ئەڤرۆ"],
+  ["دوێنێ", "دوهی"],
+  ["سبەی", "سباهی"],
+  ["سبەینێ", "سباهی"],
+  ["هەموو", "هەمی"],
+  ["چو", "چ"],
+  ["کەی", "کەنگی"],
+  ["کوێ", "کیڤە"],
+  ["لەکوێ", "ل کیڤە"],
+  ["سەبارەت", "دەربارەی"],
+  ["شیکارکرن", "شرۆڤەکرن"],
+  ["شیکردنەوە", "شرۆڤەکرن"],
+  ["شیکارکردن", "شرۆڤەکرن"],
+  ["لابردن", "ژێبرن"],
+  ["ئامادە", "بەرهەڤ"],
+  ["ئامادەکردن", "بەرهەڤکرن"],
+  ["گۆڕین", "گوهۆڕین"],
+  ["هەوڵ", "بزاڤ"],
+  ["وەک", "وەکی"],
+  ["وەکو", "وەکی"],
+  ["یەکەم", "ئێکەم"],
+  ["یەک", "ئێک"],
+  ["ئەڵمانی", "ئەلمانی"],
+  ["ئیتاڵی", "ئیتالی"],
+  ["هۆڵەندی", "هۆلەندی"],
 ];
 
 function cleanOutput(raw, polishBadini) {
   let out = (raw || "")
     .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<think>[\s\S]*$/gi, "")
     .replace(/\*\*/g, "")
     .replace(/^#{1,4}\s+/gm, "")
     .trim();
 
   if (polishBadini) {
+    out = out.replace(/ك/g, "ک").replace(/ي/g, "ی");
     for (const [wrong, right] of Object.entries(BADINI_SUBSTRING_FIXES)) {
       out = out.split(wrong).join(right);
     }
@@ -182,10 +255,10 @@ function cleanOutput(raw, polishBadini) {
       out = out.replace(re, `$1${right}`);
     }
   }
-  return out;
+  return out.trim();
 }
 
-async function fetchWithTimeout(url, options, ms = 3800) {
+async function fetchWithTimeout(url, options, ms = 5500) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
   try {
@@ -199,7 +272,7 @@ async function callGemini(systemPrompt, userPrompt, image, polishBadini) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("NO_KEY");
 
-  const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  const models = ["gemini-2.5-flash", "gemini-3.1-flash-lite"];
   const parts = [{ text: userPrompt }];
   if (image?.data && image?.mimeType) {
     parts.push({ inline_data: { mime_type: image.mimeType, data: image.data } });
@@ -372,11 +445,10 @@ async function callCloudflare(systemPrompt, userPrompt, image, polishBadini) {
   return cleanOutput(out, polishBadini);
 }
 
-// پێداچوونا دووێ ب AI یەکێ دی دا خەلەتیێن بادینی نەمینن
 async function secondPassProofread(draft, mainProvider) {
   const proofSystem = [
     `You are a strict Badini Kurdish (Behdini) proofreader.`,
-    `Fix ONLY spelling typos (like نموونەا -> نموونەیا, پێتڤی -> پێدڤی), Sorani words (زۆر -> گەلەک, چۆن -> چاوا, نییە -> نینە, لەگەڵ -> دگەل, هوا -> سەقا), or ergative grammar errors (کردم -> من کر).`,
+    `Fix ONLY spelling typos (like نموونەا -> نموونەیا, پێتڤی -> پێدڤی), Sorani words (زۆر -> گەلەک, چۆن -> چاوا, نییە -> نینە, لەگەڵ -> دگەل, بەڵام -> لێ, بەڵێ -> بەلێ, هوا -> سەقا, ئێستا -> نوکە), or ergative grammar errors (کردم -> من کر).`,
     `Keep the exact same meaning, language, and format. If it is already good Badini, output it unchanged.`,
     `Output ONLY the final text with NO comments, NO greetings, and NO markdown.`,
   ].join("\n");
@@ -389,12 +461,10 @@ async function secondPassProofread(draft, mainProvider) {
       edited = await callGemini(proofSystem, draft, null, true);
     }
     if (edited && edited.length >= draft.length * 0.45 && edited.length <= draft.length * 1.55) {
-      return edited;
+      return { text: edited, reviewed: true };
     }
-  } catch {
-    // ئەگەر پێداچوون خاڤ بوو، بەرسڤا ئێکێ بهێلە
-  }
-  return draft;
+  } catch {}
+  return { text: draft, reviewed: false };
 }
 
 exports.handler = async (event) => {
@@ -418,9 +488,9 @@ exports.handler = async (event) => {
   const image = mode === "translate" ? body.image || null : null;
 
   if (!text && !translation && !image?.data) return json(400, { error: "bad_input" });
-  if (text.length > 3000) return json(400, { error: "bad_input" });
+  if (text.length > 3000) return json(400, { error: "too_many_words" });
   if (image?.data) {
-    if (!String(image.mimeType || "").startsWith("image/")) return json(400, { error: "bad_image" });
+    if (!String(image.mimeType || "").startsWith("image/") || image.mimeType === "image/svg+xml") return json(400, { error: "bad_image" });
     if (image.data.length > 2 * 1024 * 1024) return json(413, { error: "too_large" });
   }
 
@@ -453,16 +523,19 @@ exports.handler = async (event) => {
   let hasAnyKey = false;
 
   for (const [name, run] of providers) {
-    if (Date.now() - startedAt > 7800) break;
+    if (Date.now() - startedAt > 8200) break;
     try {
       let result = await run(systemPrompt, userPrompt, image, polishBadini);
       if (result.includes("__NO_TEXT__")) {
-        return json(200, { translation: "", noText: true, provider: name });
+        return json(200, { translation: "", noText: true, provider: name, reviewed: false });
       }
-      if (polishBadini && Date.now() - startedAt < 4500) {
-        result = await secondPassProofread(result, name);
+      let reviewed = false;
+      if (polishBadini && mode !== "explain" && Date.now() - startedAt < 4800) {
+        const checked = await secondPassProofread(result, name);
+        result = checked.text;
+        reviewed = checked.reviewed;
       }
-      return json(200, { translation: result, noText: false, provider: name });
+      return json(200, { translation: result, noText: false, provider: name, reviewed });
     } catch (err) {
       if (err.message === "NO_KEY" || err.message === "skip_image") continue;
       hasAnyKey = true;
