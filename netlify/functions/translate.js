@@ -27,19 +27,22 @@ const BADINI_STYLE_RULES = `
 CRITICAL BADINI KURDISH (BEHDINI) RULES:
 1. Write ONLY in pure, natural Badini Kurdish (Duhok/Zakho/Amedi/Akre dialect). NEVER mix in Sorani words or Sorani grammar.
 2. Vocabulary (Badini vs Sorani):
-   - گەلەک (NOT زۆر), چاوا (NOT چۆن), ئەڤە / ئەڤ (NOT ئەمە), دگەل (NOT لەگەڵ), نینە (NOT نییە), بەلێ (for "yes", NOT بەڵێ), لێ (for "but", NOT بەڵام), هەروەسا (NOT هەروەها), ب تنێ (NOT تەنیا/تەنها), ڤێرێ (NOT ئێرە/لێرە), وێرێ (NOT ئەوێ/لەوێ), ژ بەر کو (NOT چونکە/لەبەرئەوەی), پێدڤی (NOT پێویست/پێتڤی), سەقا (NOT کەشوهەوا/هوا), زوی (NOT زوو), دشێم (NOT دەتوانم), دزانم (NOT دەزانم), دکەم (NOT دەکەم), بێ زەحمەت / هیڤی دکەم (NOT تکایە), ئەلمانی (NOT ئەڵمانی), بێهنەکێ ڤەدەم (NOT پشوو/بێهۆنەکێ), شرۆڤەکرن (NOT شیکارکردن/شیکردنەوە), ژێبرن (NOT لابردن), بەرهەڤکرن (NOT ئامادەکردن), گوهۆڕین (NOT گۆڕین), نوکە (NOT ئێستا), ئەڤرۆ (NOT ئەمڕۆ), دوهی (NOT دوێنێ), سباهی (NOT سبەی), هەمی (NOT هەموو), چ (NOT چو), هنارتن / فرێکرن (NOT ڤرێکرن), زیرەکییا دەستکرد (NOT ژیری دەستکرد).
+   - گەلەک (NOT زۆر), چاوا (NOT چۆن), ئەڤە / ئەڤ (NOT ئەمە), دگەل (NOT لەگەڵ), نینە (NOT نییە), بەلێ (for "yes", NOT بەڵێ), لێ (for "but", NOT بەڵام), هەروەسا (NOT هەروەها), ب تنێ (NOT تەنیا/تەنها), ڤێرێ (NOT ئێرە/لێرە), وێرێ (NOT ئەوێ/لەوێ), ژ بەر کو (NOT چونکە/لەبەرئەوەی), پێدڤی (NOT پێویست/پێتڤی), سەقا (NOT کەشوهەوا/هوا), زوی (NOT زوو), باژێڕ (NOT شار), مەزن (NOT گەورە), ئێک (NOT یەک), ژۆر (NOT ژوور), دشێم (NOT دەتوانم), دزانم (NOT دەزانم), دکەم (NOT دەکەم), دژیم (NOT دەژیم), بێ زەحمەت / هیڤی دکەم (NOT تکایە), ئەلمانی / ئەلمانیا (NOT ئەڵمانی/ئەڵمانیا), بێهنەکێ ڤەدەم (NOT پشوو/بێهۆنەکێ), شرۆڤەکرن (NOT شیکارکردن/شیکردنەوە), ژێبرن (NOT لابردن), بەرهەڤکرن (NOT ئامادەکردن), گوهۆڕین (NOT گۆڕین), نوکە (NOT ئێستا), ئەڤرۆ (NOT ئەمڕۆ), دوهی (NOT دوێنێ), سباهی (NOT سبەی), هەمی (NOT هەموو), چ (NOT چو), هنارتن / فرێکرن (NOT ڤرێکرن), زیرەکییا دەستکرد (NOT ژیری دەستکرد).
 3. Grammar:
+   - Present tense prefix is ALWAYS "دـ" (NEVER Sorani "دەـ"): ئەز دژیم (I live, NOT دەژیم), ئەز دچم (I go, NOT دەچم), ئەز دزانم (I know, NOT دەزانم).
    - Future tense uses "دێ": ئەز دێ چم (I will go), ئەو دێ هێت (he/she will come).
    - Present continuous uses "یێ / یا / یێن" + "دـ": ئەز یێ دچم (I am going), ئەو یا دخوینیت (she is reading).
-   - Past transitive verbs are ERGATIVE: من گۆت (I said), من کر (I did), تە دیت (you saw), وی نڤیسی (he wrote) — NEVER Sorani "وتم/کردم".
-   - Arabic script spelling: Use Kurdish ک (not ك), ی (not ي), ە (not ه at word ends), and NEVER write "ەا" together (write نموونەیا, NOT نموونەا).
+   - Subject pronouns ("ئەز" vs "من"): Intransitive verbs, copula ("to be"), and present/future ALWAYS use "ئەز": ئەز ٢٣ سالی مە (NOT من ٢٣ سالیەم), ئەز خەلکێ ئەلمانیا مە (NOT من ژ ئەلمانیە), ئەز دگەل خێزانا خۆ دژیم (NOT من دگەل خێزانی من). ONLY past transitive verbs use ergative "من": من گۆت, من کر, تە دیت, وی نڤیسی.
+   - Indefinite singular suffix is "-ەک / -ەکێ / -ەکا" (NEVER Sorani "-ێکی"): باژێڕەکێ مەزن (a big city), خانیەکێ بچووک / شقەیەکا بچووک (a small apartment, NOT ژوورێکی بچووک).
+   - Possessive & reflexive: "my name is..." -> ناڤێ من ... یە (NOT ئەز ناڤم ...). "with my family" -> دگەل خێزانا خۆ (NOT دگەل خێزانی من).
+   - Arabic script spelling: Use Kurdish ک (not ك), ی (not ي), ە (not ه at word ends), never Arabic ؤ, and NEVER write "ەا" together (write نموونەیا, NOT نموونەا).
 4. Examples of natural Badini:
+   - "Hello! My name is Daniel and I am 23 years old. I am from Germany and live in Munich." -> "سلاڤ! ناڤێ من دانیێلە و ئەز ٢٣ سالی مە. ئەز خەلکێ ئەلمانیا مە و ل میونشنێ دژیم."
+   - "Munich is a big and beautiful city. I live with my family in a small apartment." -> "میونشن باژێڕەکێ مەزن و خۆشە. ئەز دگەل خێزانا خۆ د خانیەکێ بچووک دا دژیم."
    - "I am going to the market." -> "ئەز یێ دچمە بازاری."
    - "I bought bread this morning and came home." -> "من ئەڤ سپێدێ نان کڕی و هاتمە مال."
    - "Did you see my friend yesterday?" -> "تە دوهی هەڤالێ من دیت؟"
    - "Tomorrow we will go to Duhok." -> "سباهی ئەم دێ چینە دهۆکێ."
-   - "I don't know where he is, he is not here." -> "ئەز نزانم ئەو ل کیڤە یە، ئەو ل ڤێرێ نینە."
-   - "Please wait a little, the weather is cold today." -> "بێ زەحمەت کێمەکێ چاڤەڕێ بکە، ئەڤرۆ سەقا سارە."
    - "Thank you very much for helping me." -> "گەلەک سوپاس بۆ هاریکاریکرنا تە."
 `.trim();
 
@@ -197,6 +200,9 @@ const BADINI_WORD_FIXES = [
   ["دەکەن", "دکەن"],
   ["دەڵێم", "دبێژم"],
   ["دەڵێت", "دبێژیت"],
+  ["دەژیم", "دژیم"],
+  ["دەژیت", "دژیت"],
+  ["دەژین", "دژین"],
   ["زوو", "زوی"],
   ["هوا", "سەقا"],
   ["کەشوهەوا", "سەقا"],
@@ -227,12 +233,17 @@ const BADINI_WORD_FIXES = [
   ["ئامادە", "بەرهەڤ"],
   ["ئامادەکردن", "بەرهەڤکرن"],
   ["گۆڕین", "گوهۆڕین"],
+  ["گەورە", "مەزن"],
+  ["شار", "باژێڕ"],
+  ["شاری", "باژێڕێ"],
+  ["شارێکی", "باژێڕەکێ"],
   ["هەوڵ", "بزاڤ"],
   ["وەک", "وەکی"],
   ["وەکو", "وەکی"],
   ["یەکەم", "ئێکەم"],
   ["یەک", "ئێک"],
   ["ئەڵمانی", "ئەلمانی"],
+  ["ئەڵمانیا", "ئەلمانیا"],
   ["ئیتاڵی", "ئیتالی"],
   ["هۆڵەندی", "هۆلەندی"],
 ];
@@ -448,17 +459,17 @@ async function callCloudflare(systemPrompt, userPrompt, image, polishBadini) {
 async function secondPassProofread(draft, mainProvider) {
   const proofSystem = [
     `You are a strict Badini Kurdish (Behdini) proofreader.`,
-    `Fix ONLY spelling typos (like نموونەا -> نموونەیا, پێتڤی -> پێدڤی), Sorani words (زۆر -> گەلەک, چۆن -> چاوا, نییە -> نینە, لەگەڵ -> دگەل, بەڵام -> لێ, بەڵێ -> بەلێ, هوا -> سەقا, ئێستا -> نوکە), or ergative grammar errors (کردم -> من کر).`,
+    `Fix ONLY Sorani words, wrong present prefix (دەژیم -> دژیم), wrong pronouns (من ٢٣ سالیەم -> ئەز ٢٣ سالی مە), Sorani indefinites (ژوورێکی -> خانیەکێ), or spelling typos (نموونەا -> نموونەیا, پێتڤی -> پێدڤی, زۆر -> گەلەک, گەورە -> مەزن, شار -> باژێڕ, بەڵام -> لێ, ئێستا -> نوکە).`,
     `Keep the exact same meaning, language, and format. If it is already good Badini, output it unchanged.`,
     `Output ONLY the final text with NO comments, NO greetings, and NO markdown.`,
   ].join("\n");
 
   try {
     let edited = "";
-    if (mainProvider !== "Groq" && process.env.GROQ_API_KEY) {
-      edited = await callGroq(proofSystem, draft, null, true);
-    } else if (mainProvider !== "Gemini" && process.env.GEMINI_API_KEY) {
+    if (mainProvider !== "Gemini" && process.env.GEMINI_API_KEY) {
       edited = await callGemini(proofSystem, draft, null, true);
+    } else if (mainProvider !== "Groq" && process.env.GROQ_API_KEY) {
+      edited = await callGroq(proofSystem, draft, null, true);
     }
     if (edited && edited.length >= draft.length * 0.45 && edited.length <= draft.length * 1.55) {
       return { text: edited, reviewed: true };
